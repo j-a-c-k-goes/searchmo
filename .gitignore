@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# output files
+output/*.txt
+logs/*.log
+
+# system files
+.DS_Store
+Thumbs.db
+
+# editor files
+.vscode/
+.idea/
+
+# test artifacts
+tests/*.log
