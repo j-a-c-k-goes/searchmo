@@ -1,0 +1,10 @@
+{
+    "name": "wyauth",
+    "version": "0.1.0",
+    "description": "where is your auth? - search operator trainer for demo/educational purposes.",
+    "main": "wya.js",
+    "dependencies": {
+        "puppeteer": "^21.0.0"
+    },
+    "keywords": ["security", "education", "search-operators"]
+}
