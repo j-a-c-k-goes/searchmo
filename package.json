@@ -1,10 +1,21 @@
 {
-    "name": "wyauth",
-    "version": "0.1.0",
-    "description": "where is your auth? - search operator trainer for demo/educational purposes.",
-    "main": "wya.js",
-    "dependencies": {
-        "puppeteer": "^21.0.0"
-    },
-    "keywords": ["security", "education", "search-operators"]
+  "name": "wyauth",
+  "version": "0.1.0",
+  "description": "where is your auth? - search operator trainer for web security awareness",
+  "main": "wya.js",
+  "scripts": {
+    "test": "node tests/run_all_tests.js",
+    "start": "node wya.js"
+  },
+  "keywords": [
+    "security",
+    "education",
+    "search-operators",
+    "web-security"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  }
 }
