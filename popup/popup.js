@@ -7,10 +7,46 @@ console.log('searchmo popup loaded');
 // get ui elements
 const extract_button = document.getElementById('extract');
 const export_button = document.getElementById('export');
+const clear_button = document.getElementById('clear');
 const count_display = document.getElementById('count');
 const status_display = document.querySelector('#status p');
+const filetype_select = document.getElementById('filetype-select');
+const query_display = document.getElementById('query-display');
+const copy_query_button = document.getElementById('copy-query');
 
 let current_results = [];
+
+// populate filetype dropdown
+const all_queries = get_all_queries();
+all_queries.forEach(item => {
+  const option = document.createElement('option');
+  option.value = item.filetype;
+  option.textContent = item.filetype;
+  filetype_select.appendChild(option);
+});
+
+// filetype selection handler
+filetype_select.addEventListener('change', (e) => {
+  const filetype = e.target.value;
+  if (filetype) {
+    const query = build_query(filetype);
+    query_display.value = query;
+  } else {
+    query_display.value = '';
+  }
+});
+
+// copy query button handler
+copy_query_button.addEventListener('click', () => {
+  const query = query_display.value;
+  if (query) {
+    navigator.clipboard.writeText(query);
+    status_display.textContent = 'query copied to clipboard';
+    setTimeout(() => {
+      status_display.textContent = 'ready to extract results';
+    }, 2000);
+  }
+});
 
 // extract button click handler
 extract_button.addEventListener('click', async () => {
@@ -70,6 +106,16 @@ export_button.addEventListener('click', () => {
     
     status_display.textContent = `exported ${all_results.length} results`;
   });
+});
+
+// clear results button handler
+clear_button.addEventListener('click', () => {
+  if (confirm('clear all stored results?')) {
+    chrome.storage.local.set({ all_results: [] }, () => {
+      count_display.textContent = '0';
+      status_display.textContent = 'results cleared';
+    });
+  }
 });
 
 // load current count on popup open
