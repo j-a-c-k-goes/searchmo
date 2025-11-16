@@ -17,3 +17,6 @@ Thumbs.db
 
 # salvage directory (temporary)
 _salvage/
+
+# status notes
+docs/PHASE_*
