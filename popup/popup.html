@@ -10,18 +10,29 @@
     <h1>searchmo</h1>
     <p>search operator trainer</p>
     
+    <div id="query-section">
+      <label>query suggestions:</label>
+      <select id="filetype-select">
+        <option value="">-- select filetype --</option>
+      </select>
+      <button id="copy-query">copy query</button>
+      <textarea id="query-display" readonly></textarea>
+    </div>
+    
     <div id="status">
       <p>ready to extract results</p>
     </div>
     
     <button id="extract">extract results</button>
     <button id="export">export to file</button>
+    <button id="clear">clear results</button>
     
     <div id="results">
       <p>extracted: <span id="count">0</span> results</p>
     </div>
   </div>
   
+  <script src="../preflight/query_loader.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
