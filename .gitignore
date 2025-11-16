@@ -1,5 +1,7 @@
-# dependencies
-node_modules/
+# extension artifacts
+*.crx
+*.pem
+*.zip
 
 # output files
 output/*.txt
@@ -13,5 +15,5 @@ Thumbs.db
 .vscode/
 .idea/
 
-# test artifacts
-tests/*.log
+# salvage directory (temporary)
+_salvage/
