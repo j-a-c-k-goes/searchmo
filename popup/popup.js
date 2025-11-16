@@ -91,7 +91,7 @@ export_button.addEventListener('click', () => {
     content += `# total results: ${all_results.length}\n\n`;
     
     all_results.forEach((result, index) => {
-      content += `[${result.timestamp}] ${result.url} - ${result.title}\n`;
+      content += `[${result.timestamp}] ${result.title} --> ${result.url}\n`;
     });
     
     // download as file
