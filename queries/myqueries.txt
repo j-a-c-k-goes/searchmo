@@ -1,0 +1,45 @@
+# searchmo query library
+# format: filetype:X (inurl:admin OR inurl:login)
+
+# php
+filetype:php (inurl:admin OR inurl:login)
+
+# aspx
+filetype:aspx (inurl:admin OR inurl:login)
+
+# html
+filetype:html (inurl:admin OR inurl:login)
+
+# jsx
+filetype:jsx (inurl:admin OR inurl:login)
+
+# tsx
+filetype:tsx (inurl:admin OR inurl:login)
+
+# python
+filetype:py (inurl:admin OR inurl:login)
+
+# ruby
+filetype:rb (inurl:admin OR inurl:login)
+
+# go
+filetype:go (inurl:admin OR inurl:login)
+
+# vue
+filetype:vue (inurl:admin OR inurl:login)
+
+# jsp
+filetype:jsp (inurl:admin OR inurl:login)
+
+# xml
+filetype:xml (inurl:admin OR inurl:login)
+
+# cgi
+filetype:cgi (inurl:admin OR inurl:login)
+
+# perl
+filetype:pl (inurl:admin OR inurl:login)
+
+# struts
+filetype:do (inurl:admin OR inurl:login)
+filetype:action (inurl:admin OR inurl:login)
