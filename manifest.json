@@ -1,11 +1,13 @@
 {
   "manifest_version": 3,
   "name": "searchmo",
-  "version": "0.1.0",
-  "description": "search operator trainer - extract and export search results",
+  "version": "1.0.0",
+  "description": "search operator trainer - extract and export search results with human-in-the-loop control",
+  "author": "jcubed",
   "permissions": [
     "storage",
-    "downloads"
+    "downloads",
+    "activeTab"
   ],
   "host_permissions": [
     "https://www.google.com/*",
@@ -13,7 +15,8 @@
     "https://duckduckgo.com/*"
   ],
   "action": {
-    "default_popup": "popup/popup.html"
+    "default_popup": "popup/popup.html",
+    "default_title": "searchmo"
   },
   "content_scripts": [
     {
@@ -22,10 +25,12 @@
         "https://www.bing.com/search*",
         "https://duckduckgo.com/*"
       ],
-      "js": ["content/parser.js", "content/content.js"]
+      "js": ["content/parser.js", "content/content.js"],
+      "run_at": "document_idle"
     }
   ],
   "background": {
     "service_worker": "background/background.js"
-  }
+  },
+  "minimum_chrome_version": "88"
 }
