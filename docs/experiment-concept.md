@@ -5,7 +5,7 @@ wya (where is your auth?) is a search operator trainer for demo/educational purp
 also, an exploration of:
   - advanced search operators
   - niche web exploration
-  - diving inot potential web vulnerabilites
+  - diving into potential web vulnerabilites
     + observable no actions taken
 
 
@@ -28,7 +28,8 @@ the program shold run as a command line script:
   - `node wya.js --tutorial`
 
 * with all options
-  - ```
+  - 
+  ```
   node loginfinder.js --flavor php \
                       --output results.txt \
                       --max-pages 5 \
@@ -73,7 +74,7 @@ the program shold run as a command line script:
 
 ### output format
 
-* ```
+```
 # login-finder results
 # query: filetype:php (inurl:admin OR inurl:login)
 # timestamp: 2024-01-15 14:23:45
@@ -92,6 +93,7 @@ the program shold run as a command line script:
 
 ## circuit (ladder logic)
 
+```
 |START-------------------------------------------------|
 | choose login flavor:                                 |
 |   php,html,jsx,jsp,xml,aspx,cfm,rb,py,go,vue,tsx     |
@@ -114,7 +116,7 @@ the program shold run as a command line script:
 |   → number of results                                |
 |   → print first 10 formatted results                 |
 |---------------------------------------------------END|
-
+```
 
 ## questions:
 
@@ -150,10 +152,10 @@ the program shold run as a command line script:
     + other servies (shodan, Censys, etc.) also cost. the economic value here is a self-defined tool.
   - so. pivot?
     + utilize selenium/puppeteer. automate browser session against needed actions. 
-      > avoids web scraping
-      > achieves more/less same result w/ more accuracy
-      > more manual than cURL
-      > removes headers, GET|POST; only looking for html elements: title, url
+    + avoid web scraping
+    + achieves more/less same result w/ more accuracy
+    + more manual than cURL
+    + removes headers, GET|POST; only looking for html elements: title, url
 * if results return w/ multiple pages, how to get all results?
   - can handle via Selenium/Puppeteer. click to next page until at end page.
 * what are benefits of exploring the web in this manner?
@@ -183,7 +185,7 @@ the program shold run as a command line script:
 
 
 ## legal/ethical/technical issues
-* selenium executioun w/ aggressive rate limiting.
+* selenium execution w/ aggressive rate limiting.
 * limited to 200 max results by search engine.
   + for experiment, this is fine.
 * google kinda auto crawls entire internet, doesn't makes crawling itself difficult? weird paradox.
@@ -226,28 +228,21 @@ notes:
   - all phases broken down into sub-phases (milestone like)
   - each sub-phase should test its module for logic, integration
 
-* phase 0: setup
-  - 0a: project directory
-  - 01: `npm init` and puppeteer install
-
-* phase 1: core
-  - 1a: query_builder.js    # constructs core query
-  - 1b: browser_session.js  # puppeteer wrapper
-  - 1c: result_parser.js    # extracts urls/title from html
-  - 1d: wya.js              # main entry
-
-* phase 2: safety
-  - 2a: rate_limiter.js     # controls rate limiting w/ delay management
-  - 2b: error_handler.js    # handles assumed errors
-  - 2c: startup_warning.js  # main disclaimers, warnings pre use
-
-* phase 3: ux
-  - 3a: tutorial.js       # tutorial mode content
-  - 3b: verbo_logger.js   # verbose logger (using shorthand for branding)
-  - 3c: output_writer.js  # txt file generation
-  - 3d: dry_runner.js     # test run of program, search query
-
-* phase 4: polishing
-  - 4a: README.md finalization
-  - 4b: package.json finalization
-  - 4c: complete testing and verification
+| phase | item | purpose                                                   |
+|-------|------|-----------------------------------------------------------|
+|0      | a    | project directory                                         |
+|0      | b    | `npm init` and puppeteer install                          |
+|1      | a    | query_builder.js constructs core query                    |
+|1      | b    | browser_session.js puppeteer wrapper()                    |
+|1      | c    | result_parser.js  extracts urls/title from html           |
+|1      | d    | wya.js is main entry                                      |
+|2      | a    | rate_limiter.js controls rate limiting w/ delay management|
+|2      | b    | error_handler.js handles assumed errors                   |
+|2      | c    | startup_warning.js main disclaimers, warnings pre use     |
+|3      | a    | tutorial.js tutorial mode content                         |
+|3      | b    | verbo_logger.js verbose logger                            |
+|3      | c    | output_writer.js txt file generation                      |
+|3      | d    | dry_runner.js test run of program, search query           |
+|4      | a    | README.md finalization                                    |
+|4      | b    | package.json finalization                                 |
+|4      | c    | complete testing and verification                         |
