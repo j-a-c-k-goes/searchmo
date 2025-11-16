@@ -131,6 +131,7 @@ this project started as a puppeteer-based cli tool but pivoted to a browser exte
 
 * [design-pivot.md](docs/design-pivot.md) - pivot reasoning and architecture
 * [experiment-concept.md](docs/experiment-concept.txt) - original concept (archived)
+* [design-appendix.md](docs/experiment-concept.txt) - v1.0.0 wrapup
 
 ## disclaimer
 
